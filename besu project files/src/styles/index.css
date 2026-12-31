@@ -1,0 +1,141 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    color: var(--besu-text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  input,
+  textarea {
+    user-select: text;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--besu-accent-blue);
+    outline-offset: 1px;
+  }
+}
+
+.besu-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.besu-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.besu-scroll::-webkit-scrollbar-thumb {
+  background: rgba(75, 85, 99, 0.22);
+  border-radius: 9999px;
+}
+
+.besu-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(75, 85, 99, 0.38);
+}
+
+@keyframes besu-breathe {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.06);
+  }
+  70% {
+    transform: scale(1);
+  }
+  85% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.besu-icon-breathe {
+  animation: besu-breathe 2.4s cubic-bezier(0.37, 0, 0.63, 1) 1;
+}
+
+@keyframes besu-check-pop {
+  0% {
+    transform: scale(0.85);
+  }
+  60% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.besu-check-pop {
+  animation: besu-check-pop 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.besu-strike-text {
+  position: relative;
+  color: var(--besu-text-secondary);
+}
+
+.besu-strike-text::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 52%;
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+  transform-origin: left center;
+  animation: besu-strike-line 180ms ease-out forwards;
+}
+
+@keyframes besu-strike-line {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes besu-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.besu-panel-enter {
+  animation: besu-panel-in 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .besu-icon-breathe {
+    animation: none !important;
+  }
+}

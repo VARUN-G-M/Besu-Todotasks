@@ -1,0 +1,22 @@
+[package]
+name = "besu"
+version = "1.0.0"
+description = "Besu — calm, lightweight floating to-do widget for Windows 10/11"
+authors = ["Besu"]
+edition = "2021"
+
+[lib]
+name = "besu_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-store = "2"
+tauri-plugin-autostart = "2"
+tauri-plugin-single-instance = "2"
+tauri-plugin-global-shortcut = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
